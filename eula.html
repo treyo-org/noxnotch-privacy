@@ -80,6 +80,12 @@
     li { margin-bottom: 10px; }
     li:last-child { margin-bottom: 0; }
     strong { color: #ffffff; }
+    code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer {
@@ -103,7 +109,7 @@
   <header>
     <div class="badge">Desktop Software License</div>
     <h1>End User License Agreement (EULA)</h1>
-    <div class="meta">Effective Date: December 12, 2026 &nbsp;•&nbsp; Version 1.0 &nbsp;•&nbsp; Platform: Windows 10 / Windows 11</div>
+    <div class="meta">Last Updated: December 13, 2026 &nbsp;•&nbsp; Version 1.0 &nbsp;•&nbsp; Platform: Windows 10 / Windows 11</div>
   </header>
 
   <div class="card">
@@ -116,7 +122,7 @@
     <p>Subject to your compliance with this EULA, NoxNotch grants you a personal, non-exclusive, non-transferable, revocable license to install and run the Software on Windows devices you own or control.</p>
     <ul>
       <li><strong>Core Desktop Utility:</strong> Local notch shell features—including media controls, audio mixer, clipboard history, file tray, camera mirror, focus timer, and Spotlight app search—are licensed for personal and commercial desktop productivity.</li>
-      <li><strong>Optional Noxly AI Tiers (`noxly.in`):</strong> Optional cloud AI features accessed from the Software are governed by Guest, Free, or Pro usage allowances as presented in Noxly AI (`https://noxly.in`). Paid tiers or rate limits may apply to cloud inference while local desktop utilities remain unaffected.</li>
+      <li><strong>Optional Noxly AI Tiers (<code>noxly.in</code>):</strong> Noxly AI is an optional cloud feature accessed from the Software and is subject to <a href="https://noxly.in" target="_blank" rel="noopener">noxly.in</a> service terms, Guest/Free/Pro usage allowances, and AI accuracy limitations (outputs may contain errors and should be verified independently). Local desktop utilities remain unaffected.</li>
       <li><strong>Microsoft Store Terms:</strong> Copies obtained via Microsoft Store are also subject to applicable Microsoft Store Standard Application License Terms.</li>
     </ul>
   </div>
@@ -124,7 +130,7 @@
   <div class="card">
     <h2><span>03</span> Optional Cloud AI &amp; Local Machine Learning</h2>
     <ul>
-      <li><strong>Cloud AI (`noxly.in` &amp; BYOK):</strong> Cloud AI queries are strictly opt-in. When enabled and invoked, only the prompt and explicit context you send (such as clipboard text you attach) are transmitted over HTTPS. You may disable network access at any time via <strong>Local-Only Mode</strong>.</li>
+      <li><strong>Cloud AI (<code>noxly.in</code> &amp; BYOK):</strong> Cloud AI queries are strictly opt-in and subject to applicable service terms and AI accuracy limitations. When enabled and invoked, only the prompt, locally transcribed voice text, and explicit context you send (such as opt-in clipboard snippets) are transmitted over HTTPS. You may disable network access at any time via <strong>Local-Only Mode</strong>.</li>
       <li><strong>Optional Local ML Runtime:</strong> Hardware-accelerated local features (such as optional smart artwork framing via ONNX Runtime / DirectML) execute strictly on your device and load only when invoked by a compatible feature.</li>
     </ul>
   </div>

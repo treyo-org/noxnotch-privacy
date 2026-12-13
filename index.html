@@ -80,6 +80,12 @@
     li { margin-bottom: 10px; }
     li:last-child { margin-bottom: 0; }
     strong { color: #ffffff; }
+    code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer {
@@ -103,7 +109,7 @@
   <header>
     <div class="badge">Privacy-First Architecture</div>
     <h1>Privacy Policy for NoxNotch</h1>
-    <div class="meta">Effective Date: December 12, 2026 &nbsp;•&nbsp; Platform: Windows 10 / Windows 11</div>
+    <div class="meta">Last Updated: December 13, 2026 &nbsp;•&nbsp; Platform: Windows 10 / Windows 11</div>
   </header>
 
   <div class="card">
@@ -148,7 +154,14 @@
     <p>NoxNotch does not embed third-party advertising SDKs or tracking pixels. Limited network activity occurs only in the following scenarios (and can be disabled anytime via <strong>Local-Only Mode</strong> in Settings):</p>
     <ul>
       <li><strong>Microsoft Store Services:</strong> Installation, licensing verification, and automatic app updates are handled by Microsoft under the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</li>
-      <li><strong>Optional Noxly AI &amp; Online Tools:</strong> Outbound HTTPS requests occur only if you explicitly invoke optional online features—such as Noxly AI (`https://noxly.in`), optional Google/Noxly sign-in, live web search, synced lyrics/artwork, or BYOK AI endpoints configured by you.</li>
+      <li><strong>Optional Noxly AI Overlay (<code>noxly.in</code>, Opt-In):</strong> Outbound HTTPS requests occur only when you explicitly invoke Noxly AI (<code>Alt + N</code> or the notch AI button) and submit a message or opt-in clipboard snippet:
+        <ul>
+          <li><strong>Data sent:</strong> Your prompt, voice-dictated text (converted locally via Windows Speech Recognition before submission), recent conversation turns, and any clipboard snippet you explicitly attach are transmitted over HTTPS to <code>https://noxly.in/api/notch/chat</code> to generate and stream responses. Passwords and Personal Vault items are automatically excluded from clipboard suggestions.</li>
+          <li><strong>No background capture:</strong> Opening the notch without submitting a prompt sends no prompt, screen content, audio, or clipboard data. Turning on <strong>Local-Only Mode</strong> or disabling AI access in Settings blocks all <code>noxly.in</code> requests.</li>
+          <li><strong>Optional Sign-In &amp; Memory Sync:</strong> Account sign-in (<code>https://noxly.in/notch-connect</code> via Google/Noxly) and cloud chat memory sync are strictly optional. Auth tokens (<code>NoxlyAuthToken</code>, <code>NoxlyRefreshToken</code>) are stored locally encrypted with Windows DPAPI (<code>ProtectedData</code>), and local conversation backups reside DPAPI-encrypted under <code>%LOCALAPPDATA%\NoxNotch\noxly-chats.enc.store</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Other Optional Online Tools:</strong> Live web search, synced lyrics/artwork, currency/weather lookups, or user-configured Bring-Your-Own-Key (BYOK) AI providers make outbound requests only when those optional features are invoked and can be blocked anytime via <strong>Local-Only Mode</strong>.</li>
     </ul>
   </div>
 
