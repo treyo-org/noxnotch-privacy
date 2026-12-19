@@ -8,6 +8,7 @@
     :root {
       --bg: #08090d;
       --card: #101218;
+      --surface: rgba(255, 255, 255, 0.03);
       --border: rgba(255, 255, 255, 0.08);
       --text: #e5e5ea;
       --muted: #8e8e93;
@@ -19,7 +20,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 48px 20px 80px;
       line-height: 1.7;
@@ -28,6 +29,14 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 24px;
       margin-bottom: 32px;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
     .badge {
       display: inline-block;
@@ -40,7 +49,29 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pills a {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .nav-pills a:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+    }
+    .nav-pills a.active {
+      color: #ffffff;
+      background: var(--badge-bg);
+      border-color: rgba(48, 150, 255, 0.35);
     }
     h1 {
       color: #ffffff;
@@ -71,6 +102,11 @@
       color: var(--accent);
       font-weight: 700;
     }
+    h3 {
+      color: #ffffff;
+      font-size: 0.98rem;
+      margin: 18px 0 8px;
+    }
     p { margin: 0 0 12px; }
     p:last-child { margin-bottom: 0; }
     ul {
@@ -84,7 +120,39 @@
       background: rgba(255, 255, 255, 0.06);
       padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.88em;
+      font-size: 0.87em;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: #ffffff;
+      background: var(--surface);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(48, 150, 255, 0.25);
+      font-size: 0.92rem;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -107,81 +175,235 @@
 </head>
 <body>
   <header>
-    <div class="badge">Privacy-First Architecture</div>
+    <div class="top-nav">
+      <div class="badge">Local-First Architecture</div>
+      <nav class="nav-pills" aria-label="Legal Documents">
+        <a href="index.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="eula.html">EULA</a>
+      </nav>
+    </div>
     <h1>Privacy Policy for NoxNotch</h1>
-    <div class="meta">Last Updated: December 13, 2026 &nbsp;•&nbsp; Platform: Windows 10 / Windows 11</div>
+    <div class="meta">Effective Date: December 19, 2026 &nbsp;•&nbsp; Publisher: Treyo &nbsp;•&nbsp; NoxNotch v2.5.0 (Windows 10 / 11)</div>
   </header>
 
   <div class="card">
-    <h2><span>01</span> Overview &amp; Zero-Collection Commitment</h2>
-    <p>NoxNotch ("the App") is an independent desktop utility designed for Windows. Privacy is built into the core architecture of NoxNotch: the App runs locally on your PC and does <strong>not</strong> require an account, collect personal profiles, or transmit your personal files, screen contents, keystrokes, audio, or camera feed to developer servers.</p>
+    <h2><span>01</span> Overview &amp; Zero-Telemetry Commitment</h2>
+    <p><strong>NoxNotch</strong> is built and published by <strong>Treyo</strong> with a local-first architecture. Your media playback controls, notifications, clipboard history, reminders, file shelf, and camera mirror run directly on your Windows PC. <strong>NoxNotch contains zero analytics SDKs, zero behavioral telemetry, zero advertising identifiers, and zero automated crash-telemetry uploads.</strong></p>
+    <p>Optional connected features—such as <strong>Noxly AI</strong>, <strong>Spotlight BYOK AI</strong>, <strong>synced lyrics</strong>, <strong>album artwork lookup</strong>, <strong>YouTube captions</strong>, <strong>weather</strong>, <strong>currency conversion</strong>, and <strong>Hugging Face translation model downloads</strong>—contact external services only when enabled and triggered. <strong>NoxFlow</strong> transfers files and Quick Text directly across your own Wi-Fi network without any Treyo relay server.</p>
+    <div class="callout">
+      <strong>One-Click Offline Control:</strong> Turning on <strong>Local-Only Mode</strong> in <strong>Settings &rarr; Privacy</strong> immediately blocks all app-managed outbound internet requests and cancels active network operations.
+    </div>
   </div>
 
   <div class="card">
-    <h2><span>02</span> Information We Do Not Collect</h2>
-    <p>We do not collect, harvest, rent, or sell any of the following:</p>
+    <h2><span>02</span> At-a-Glance Summary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature / Capability</th>
+            <th>Data Accessed</th>
+            <th>Leaves Your PC?</th>
+            <th>Stored on Disk?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Media Controls (SMTC)</strong></td>
+            <td>Track title, artist, album, embedded art, position, play state</td>
+            <td>Only if artwork, lyrics, or caption lookup is enabled</td>
+            <td>No (in-memory only)</td>
+          </tr>
+          <tr>
+            <td><strong>Media Source Detection</strong></td>
+            <td>Matching window titles; active browser media URLs (UI Automation)</td>
+            <td>No raw titles or URLs uploaded</td>
+            <td><code>source_cache.json</code> (max 500 entries)</td>
+          </tr>
+          <tr>
+            <td><strong>Notification Mirroring</strong></td>
+            <td>Incoming Windows toast app icon, title, and message preview</td>
+            <td><strong>No</strong></td>
+            <td><strong>No</strong> (in-memory only)</td>
+          </tr>
+          <tr>
+            <td><strong>Camera Mirror &amp; Dots</strong></td>
+            <td>Live camera frames; camera, mic, or recorder active state</td>
+            <td><strong>No</strong></td>
+            <td><strong>No</strong> (never recorded or saved)</td>
+          </tr>
+          <tr>
+            <td><strong>Microphone &amp; Voice Input</strong></td>
+            <td>Mic active state; speech transcribed locally for Noxly AI</td>
+            <td>Audio stays local; transcribed text sent <strong>only</strong> on prompt submit</td>
+            <td><strong>No</strong> (never recorded)</td>
+          </tr>
+          <tr>
+            <td><strong>System Audio &amp; Mixer</strong></td>
+            <td>Master volume and per-app audio session levels (Core Audio)</td>
+            <td><strong>No</strong></td>
+            <td><strong>No</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Clipboard &amp; Personal Vault</strong></td>
+            <td>Copied text, HTML/RTF, images, files, source app metadata</td>
+            <td><strong>No</strong> auto-upload (URL drops &amp; manual AI attach are explicit)</td>
+            <td><code>%LOCALAPPDATA%\NoxNotch\Clipboard\</code> (Vault encrypted)</td>
+          </tr>
+          <tr>
+            <td><strong>File Shelf &amp; Reminders</strong></td>
+            <td>Staged file paths (<code>FileSystemWatcher</code>); reminder titles &amp; due dates</td>
+            <td><strong>No</strong> (unless you ask Noxly AI to manage reminders)</td>
+            <td><code>shelf.json</code> &amp; <code>reminders.json</code></td>
+          </tr>
+          <tr>
+            <td><strong>Spotlight &amp; Smart Crop</strong></td>
+            <td>Local app/file search, math, <code>yolox_nano.onnx</code> subject framing</td>
+            <td><strong>No</strong> for local search, math, or Smart Crop</td>
+            <td><code>spotlight-usage.json</code> (max 100 entries)</td>
+          </tr>
+          <tr>
+            <td><strong>Liquid Glass &amp; Hardware</strong></td>
+            <td>Pixels beneath notch (DXGI/Magnification); CPU/RAM/GPU; Bluetooth battery</td>
+            <td><strong>No</strong></td>
+            <td><strong>No</strong> (transient in memory)</td>
+          </tr>
+          <tr>
+            <td><strong>NoxFlow (Same Wi-Fi)</strong></td>
+            <td>Selected files/folders, Quick Text, peer alias, TLS fingerprint</td>
+            <td><strong>LAN only</strong> (peer-to-peer pinned TLS; zero cloud relay)</td>
+            <td>DPAPI identity, peers &amp; history in <code>%LOCALAPPDATA%\NoxNotch\</code></td>
+          </tr>
+          <tr>
+            <td><strong>Noxly AI (<code>noxly.in</code>)</strong></td>
+            <td>Submitted prompt, turns, device ID, optional auth &amp; attached snippet</td>
+            <td><strong>Yes</strong> (<code>https://noxly.in/api/notch/chat</code>) on explicit send</td>
+            <td>DPAPI auth tokens &amp; encrypted <code>noxly-chats.enc.store</code></td>
+          </tr>
+          <tr>
+            <td><strong>Spotlight BYOK AI</strong></td>
+            <td>Submitted prompt, conversation turns, and your provider API key</td>
+            <td><strong>Yes</strong> directly to OpenAI, Gemini, Claude, or DeepSeek</td>
+            <td>DPAPI keys in <code>settings.json</code>; <code>spotlight-chats.enc</code></td>
+          </tr>
+          <tr>
+            <td><strong>Lyrics, Art &amp; Captions</strong></td>
+            <td>Track title, artist, duration, track ID, or YouTube video ID</td>
+            <td><strong>Yes</strong> to public providers when active</td>
+            <td>Lyrics/captions transient; <code>source_cache.json</code> for art</td>
+          </tr>
+          <tr>
+            <td><strong>Weather, Currency &amp; Models</strong></td>
+            <td>Coarse IP region (<code>ipwho.is</code>) or city, ISO currency codes, Hugging Face GGUF</td>
+            <td><strong>Yes</strong> when enabled/invoked</td>
+            <td>Currency cache &amp; SHA-256 verified models locally</td>
+          </tr>
+          <tr>
+            <td><strong>Updates (MSIX Store)</strong></td>
+            <td>Microsoft Store app updates (GitHub self-updater disabled in Store builds)</td>
+            <td>Handled exclusively by Microsoft Store</td>
+            <td>Managed by Windows / Store</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span>03</span> Data Processed Locally on Your Windows PC</h2>
     <ul>
-      <li>Personally identifiable information (name, email address, phone number, or location).</li>
-      <li>Usage analytics, behavioral tracking, crash telemetry sent to third-party ad networks, or advertising identifiers.</li>
-      <li>Contents of your clipboard, file tray, Spotlight queries, or local storage.</li>
+      <li><strong>Now-Playing Media &amp; Source Detection:</strong> Reads active playback metadata via Windows SMTC in memory. Scans visible top-level window titles for media keywords and, when <strong>Browser URL Inspection</strong> is enabled, uses Windows UI Automation to detect media links in supported browsers—never uploading raw window titles or browsing history.</li>
+      <li><strong>Heads-Up Notifications (<code>userNotificationListener</code>):</strong> Mirrors incoming Windows toast events inside the top notch banner strictly in memory; notifications are never written to disk, logged, or uploaded.</li>
+      <li><strong>Camera Mirror &amp; Microphone (<code>webcam</code>, <code>microphone</code>):</strong> Opens your camera only while the <strong>Camera</strong> tab is open, rendering frames locally without recording or saving snapshots. Uses microphone state and Core Audio only for hardware privacy dots, voice-orb reactivity, and local speech-to-text dictation (<code>System.Speech</code> / WinRT)—transcribed text is sent only if you explicitly submit a Noxly prompt.</li>
+      <li><strong>System Audio, Hardware &amp; Bluetooth Status:</strong> Adjusts master and per-app audio levels via Windows Core Audio (no recording), reads CPU/RAM/GPU metrics transiently, samples notch-backdrop pixels per frame in memory for Liquid Glass, and displays transient Bluetooth accessory connection and battery status.</li>
+      <li><strong>Clipboard History &amp; Personal Vault:</strong> Stores copied text, HTML/RTF, images, and file copies locally under <code>%LOCALAPPDATA%\NoxNotch\Clipboard\</code> while skipping items flagged with Windows clipboard exclusion markers. Unpinned standard items auto-prune after 30 days; items moved to the <strong>Personal Vault</strong> are encrypted with <strong>AES-GCM</strong> protected by Windows DPAPI and your 6-digit passcode. HTTP(S) image URL drops download (up to 20 MiB) only if online artwork/network access is permitted.</li>
+      <li><strong>File Shelf, Reminders &amp; Spotlight:</strong> <strong>File Shelf</strong> stores only file paths in <code>shelf.json</code> watched via <code>FileSystemWatcher</code> (never reading or uploading file contents). <strong>Reminders</strong> persist locally in <code>reminders.json</code>. <strong>Spotlight</strong> searches Start Menu apps, Windows Search/Everything IPC, evaluates math locally, runs on-device Smart Crop via <code>Models\yolox_nano.onnx</code>, and keeps local launch frequency (max 100) in <code>spotlight-usage.json</code>.</li>
+      <li><strong>Live Translation &amp; AI Limits (Off by Default):</strong> Live Translation inspects active text selections locally via UI Automation (excluding password fields) or explicit <code>Shift+Shift</code> copy fallback and translates 100% locally via installed GGUF models. AI Limits reads your local Codex CLI app-server or Claude Code bridge file (<code>ai-usage\claude.json</code>) without reading prompts or uploading usage.</li>
+      <li><strong>Ambient Widgets &amp; Seasonal Skins:</strong> Clock, Calendar, Timer, White Noise audio synthesis, and the optional <strong>Winter Frost</strong> seasonal theme run locally on your PC.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2><span>03</span> Local Windows Capabilities &amp; Permissions</h2>
-    <p>To deliver interactive Dynamic Island features on your desktop, NoxNotch interacts with standard Windows APIs strictly on your local machine:</p>
+    <h2><span>04</span> Optional Online Features &amp; Third-Party Services</h2>
+    <p>When <strong>Local-Only Mode</strong> is off and an optional online feature is enabled and triggered by you, requests go directly over HTTPS to the services below (which receive your IP address and standard HTTP connection metadata):</p>
     <ul>
-      <li><strong>Media Playback &amp; Visualizer (Windows SMTC):</strong> Reads active media metadata (track title, artist, album artwork, and playback state) and local system audio output levels solely to display media controls and real-time visualizers inside the notch.</li>
-      <li><strong>Audio Mixer (Windows Core Audio):</strong> Reads and adjusts volume levels for running applications locally on your device.</li>
-      <li><strong>Clipboard History &amp; File Tray:</strong> Temporarily holds copied text/images and dropped file shortcuts locally in memory and local app storage so you can drag, drop, or paste them quickly.</li>
-      <li><strong>Spotlight Search:</strong> Searches installed applications, system commands, and local files on your PC without sending search queries to external servers.</li>
-      <li><strong>Camera Mirror (Optional):</strong> Only when explicitly opened by you, accesses your webcam to render a live local mirror preview. Video frames are never recorded, saved to disk, or transmitted over the network.</li>
-      <li><strong>Desktop Overlay &amp; Window Awareness:</strong> Detects fullscreen window states locally so the notch automatically hides during fullscreen games and videos.</li>
+      <li><strong>Noxly AI (<code>noxly.in</code>):</strong> Transmits data only when you actively send a prompt (<code>Alt + N</code> or Noxly tab) to <code>https://noxly.in/api/notch/chat</code>. Payload includes your message, recent turns, random per-install <code>X-Noxly-Device-Id</code>, feature flags (<code>enableWebSearch</code>, <code>enableMemorySync</code>, <code>enableDesktopTools</code>), optional <code>threadId</code>, and any non-sensitive clipboard snippet you explicitly attach (Personal Vault and sensitive items excluded). Whitelisted desktop tools (media control, notch tab switching, reminders) execute locally. Optional Google/Noxly sign-in (<code>https://noxly.in/notch-connect</code>, <code>/api/notch/auth/*</code> with local loopback callback) stores DPAPI-encrypted tokens and local chat backups at <code>%LOCALAPPDATA%\NoxNotch\noxly-chats.enc.store</code>.</li>
+      <li><strong>Spotlight BYOK AI:</strong> Sends submitted prompts and turns directly over HTTPS to your configured provider (<strong>OpenAI</strong> <code>api.openai.com</code>, <strong>Google Gemini</strong> <code>generativelanguage.googleapis.com</code>, <strong>Anthropic Claude</strong> <code>api.anthropic.com</code>, or <strong>DeepSeek</strong> <code>api.deepseek.com</code> + balance refresh on request). Keys are DPAPI-encrypted in <code>settings.json</code>; local chats are DPAPI-encrypted in <code>spotlight-chats.enc</code>.</li>
+      <li><strong>Album Artwork, Synced Lyrics &amp; Captions:</strong> Queries track title, artist, duration, track ID, or YouTube video ID against YouTube (<code>youtube.com</code>, <code>i.ytimg.com</code>, optional user key on <code>googleapis.com</code>), SoundCloud (<code>soundcloud.com</code>, <code>*.sndcdn.com</code>), Piped/Invidious fallbacks, AMLL TTML DB (<code>raw.githubusercontent.com</code>), LRCLIB (<code>lrclib.net</code>), NetEase (<code>music.163.com</code>), Kugou (<code>lyrics.kugou.com</code>), QQ Music (<code>c.y.qq.com</code>), lrc mux (<code>api.lrcmux.dev</code>), and YouTube captions (<code>youtube.com/youtubei/v1/player</code> &amp; <code>api/timedtext</code>).</li>
+      <li><strong>Spotify Canvas (Experimental, Off by Default):</strong> Requires explicit in-app acknowledgement. Captures only Spotify's <code>sp_dc</code> cookie from a temporary WebView2 sign-in profile, clears the temporary profile, encrypts <code>sp_dc</code> with Windows DPAPI, and contacts Spotify (<code>open.spotify.com</code>, <code>api-partner.spotify.com</code>, <code>spclient.wg.spotify.com</code>, <code>*.scdn.co</code>) and Musixmatch fallback. Disconnect anytime in Settings.</li>
+      <li><strong>Weather, Currency &amp; Models:</strong> Weather (off by default) queries <code>ipwho.is</code> (unless a manual city is entered to <code>geocoding-api.open-meteo.com</code>) and <code>api.open-meteo.com</code> every 15 minutes while active. Currency conversion sends only 3-letter ISO codes to <code>api.frankfurter.dev</code>. Translation models download only on user click from Hugging Face (<code>huggingface.co</code>, verified by pinned SHA-256).</li>
+      <li><strong>Microsoft Store Updates:</strong> Microsoft Store MSIX builds receive updates exclusively from Microsoft under the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a> (GitHub self-update checks are disabled in Store packages). Unpackaged standalone builds may check GitHub Releases (<code>api.github.com</code> / <code>github.com/treyo-org/noxnotch</code>) with ECDSA P-256/SHA-256 verification when updates are enabled.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2><span>04</span> Local Data Storage &amp; User Control</h2>
-    <p>All preferences, theme customizations, cached album artwork, and temporary tray/clipboard items are stored locally inside your Windows user profile directory. You retain full control over this data at all times:</p>
+    <h2><span>05</span> NoxFlow Local Network Transfers (Same Wi-Fi)</h2>
     <ul>
-      <li>You can clear cached files and history directly from <strong>NoxNotch Settings</strong>.</li>
-      <li>Uninstalling NoxNotch via Windows Settings removes the application and its local package data.</li>
+      <li><strong>Zero Cloud Relay:</strong> <strong>NoxFlow</strong> sends files, folders, and Quick Text directly between NoxNotch on Windows and the <strong>NoxFlow</strong> Android companion app over your local Wi-Fi network—Treyo never relays, stores, or sees transferred files.</li>
+      <li><strong>Discovery &amp; Security:</strong> Discovers peers via mDNS (<code>_noxflow._tcp.local.</code>), UDP multicast (<code>224.0.0.167:53318</code>), subnet UDP broadcast, and <code>/api/noxflow/v1/ping</code> probes on active physical LAN adapters. Transfers stream over in-process <strong>Kestrel HTTPS (TLS 1.2/1.3)</strong> using ephemeral self-signed certificates pinned by SHA-256 fingerprint, paired via single-use 128-bit QR tokens or rate-limited 4-digit PINs. Unpaired Quick Text and incoming transfers prompt for explicit <strong>Accept / Decline</strong> consent (or verify a paired <code>trustToken</code>).</li>
+      <li><strong>Local NoxFlow State &amp; Android Link:</strong> Stores DPAPI-encrypted device identity, trusted peers, and transfer history (<code>noxflow-*.dpapi</code>) in <code>%LOCALAPPDATA%\NoxNotch\</code>. <em>(NoxFlow v2.5.0 operates exclusively over Same Wi-Fi; Bluetooth RFCOMM backend code is inactive in the UI.)</em> Clicking the Android app link opens <a href="https://github.com/treyo-org/noxflow-android/releases/latest" target="_blank" rel="noopener">github.com/treyo-org/noxflow-android/releases/latest</a>.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2><span>05</span> Network Activity &amp; Third-Party Services</h2>
-    <p>NoxNotch does not embed third-party advertising SDKs or tracking pixels. Limited network activity occurs only in the following scenarios (and can be disabled anytime via <strong>Local-Only Mode</strong> in Settings):</p>
+    <h2><span>06</span> Permissions &amp; Windows Capabilities (<code>runFullTrust</code>)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Purpose</th>
+            <th>Storage &amp; Network Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>runFullTrust</code></td>
+            <td>Docks top-edge DirectX/WPF overlay, global hotkeys (<code>Alt+Space</code>, <code>Alt+N</code>, <code>Ctrl+Alt+H</code>), tray icon, multi-monitor &amp; fullscreen detection, Core Audio, SMTC, DXGI, UI Automation, Shelf watcher, and local-LAN NoxFlow Kestrel server.</td>
+            <td>Local PC &amp; Same Wi-Fi LAN only; zero background uploads.</td>
+          </tr>
+          <tr>
+            <td><code>userNotificationListener</code></td>
+            <td>Mirrors incoming Windows toast notifications inside the notch banner.</td>
+            <td>In-memory only; never written to disk or uploaded.</td>
+          </tr>
+          <tr>
+            <td><code>webcam</code></td>
+            <td>Renders live Camera Mirror preview and shows camera privacy indicator dot.</td>
+            <td>Never recorded, captured, or uploaded.</td>
+          </tr>
+          <tr>
+            <td><code>microphone</code></td>
+            <td>Powers mic privacy dot, voice-orb reactivity, and local Windows speech-to-text dictation.</td>
+            <td>Audio never recorded or uploaded; transcribed text sent only on explicit prompt submit.</td>
+          </tr>
+          <tr>
+            <td><code>bluetooth</code></td>
+            <td>Accessory connect/disconnect alerts, battery indicator, and Windows Bluetooth radio state checks.</td>
+            <td>Transient in memory.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span>07</span> Storage, Security, Deletion &amp; Contact</h2>
     <ul>
-      <li><strong>Microsoft Store Services:</strong> Installation, licensing verification, and automatic app updates are handled by Microsoft under the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</li>
-      <li><strong>Optional Noxly AI Overlay (<code>noxly.in</code>, Opt-In):</strong> Outbound HTTPS requests occur only when you explicitly invoke Noxly AI (<code>Alt + N</code> or the notch AI button) and submit a message or opt-in clipboard snippet:
-        <ul>
-          <li><strong>Data sent:</strong> Your prompt, voice-dictated text (converted locally via Windows Speech Recognition before submission), recent conversation turns, and any clipboard snippet you explicitly attach are transmitted over HTTPS to <code>https://noxly.in/api/notch/chat</code> to generate and stream responses. Passwords and Personal Vault items are automatically excluded from clipboard suggestions.</li>
-          <li><strong>No background capture:</strong> Opening the notch without submitting a prompt sends no prompt, screen content, audio, or clipboard data. Turning on <strong>Local-Only Mode</strong> or disabling AI access in Settings blocks all <code>noxly.in</code> requests.</li>
-          <li><strong>Optional Sign-In &amp; Memory Sync:</strong> Account sign-in (<code>https://noxly.in/notch-connect</code> via Google/Noxly) and cloud chat memory sync are strictly optional. Auth tokens (<code>NoxlyAuthToken</code>, <code>NoxlyRefreshToken</code>) are stored locally encrypted with Windows DPAPI (<code>ProtectedData</code>), and local conversation backups reside DPAPI-encrypted under <code>%LOCALAPPDATA%\NoxNotch\noxly-chats.enc.store</code>.</li>
-        </ul>
-      </li>
-      <li><strong>Other Optional Online Tools:</strong> Live web search, synced lyrics/artwork, currency/weather lookups, or user-configured Bring-Your-Own-Key (BYOK) AI providers make outbound requests only when those optional features are invoked and can be blocked anytime via <strong>Local-Only Mode</strong>.</li>
+      <li><strong>Roaming &amp; Local Folders:</strong> Preferences and DPAPI-encrypted credentials reside in <code>%APPDATA%\NoxNotch\</code> (along with rolling backups, <code>spotlight-usage.json</code>, <code>source_cache.json</code>, and local-only <code>noxnotch-crash.log</code>). Local app data—including <code>reminders.json</code>, <code>shelf.json</code>, <code>Clipboard\</code>, encrypted chats (<code>noxly-chats.enc.store</code>, <code>spotlight-chats.enc</code>), <code>noxflow-*.dpapi</code>, <code>translation-models\</code>, caches, and local-only <code>noxnotch-debug.log</code>—resides in <code>%LOCALAPPDATA%\NoxNotch\</code>.</li>
+      <li><strong>Security Practices:</strong> Sensitive credentials and encrypted chat/NoxFlow stores use <strong>Windows DPAPI</strong> tied to your Windows user account; Personal Clipboard Vault entries add <strong>AES-GCM</strong> encryption. Diagnostic logs are local-only and never uploaded.</li>
+      <li><strong>Full Deletion:</strong> Clear individual stores or logs inside <strong>Settings</strong>, or uninstall via <strong>Windows Settings &rarr; Apps &rarr; Installed apps</strong> and delete <code>%APPDATA%\NoxNotch\</code>, <code>%LOCALAPPDATA%\NoxNotch\</code>, and any legacy <code>%LOCALAPPDATA%\VNotch\</code> folder.</li>
+      <li><strong>Children's Privacy &amp; Updates:</strong> NoxNotch is not directed to children under 13 and does not knowingly collect children's data. Policy changes will revise the Effective Date above.</li>
     </ul>
-  </div>
-
-  <div class="card">
-    <h2><span>06</span> Children's Privacy</h2>
-    <p>NoxNotch is a general-purpose desktop utility and does not knowingly collect any personal information from children or users of any age.</p>
-  </div>
-
-  <div class="card">
-    <h2><span>07</span> Policy Updates &amp; Contact</h2>
-    <p>We may update this Privacy Policy from time to time to reflect new features or Windows platform requirements. Any updates will be posted on this page with a revised effective date.</p>
-    <p>If you have questions, privacy inquiries, or support requests regarding NoxNotch, contact the developer directly at:<br />
-    <strong>Email:</strong> <a href="mailto:ashradrinku@gmail.com">ashradrinku@gmail.com</a></p>
+    <p style="margin-top: 14px;">Questions or privacy requests? Contact <strong>Treyo</strong> at <a href="mailto:ashradrinku@gmail.com">ashradrinku@gmail.com</a> or visit our community hub at <a href="https://github.com/treyo-org/noxnotch-community" target="_blank" rel="noopener">github.com/treyo-org/noxnotch-community</a>.</p>
   </div>
 
   <footer>
-    &copy; 2026 NoxNotch. All rights reserved.
+    &copy; 2026 Treyo &middot; NoxNotch for Windows. All rights reserved.
     <div class="legal-links">
       <a href="eula.html">End User License Agreement</a>
-      <a href="terms.html">Terms of Service</a>
+      <a href="terms.html">Terms of Use</a>
       <a href="index.html">Privacy Policy</a>
     </div>
   </footer>
